@@ -244,6 +244,5 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 420px) { .rsvp-modal-card { padding: 38px 22px 25px; } .rsvp-modal-card h2 { font-size: 30px; } }
 @media (prefers-reduced-motion: reduce) { .rsvp-modal-backdrop, .rsvp-modal-card { animation: none; } }
 
-/* Nuestra canción */
-.song { background: #fffdfa; padding-top: 30px; }
-.song-player { display: block; width: min(100%, 480px); aspect-ratio: 16 / 9; min-height: 200px; margin: 26px auto 0; border: 1px solid #ddc9a8; }
+/* Botón de música */
+.music-toggle { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold); background: #fffaf1; color: var(--gold-dark); font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px #80644240; }
