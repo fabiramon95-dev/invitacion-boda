@@ -243,11 +243,26 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => capa.remove(), 10000);
   };
 
+  // ---------- Música ----------
+  const music = $("music");
+  const musicToggle = $("musicToggle");
+  const paintMusic = () => {
+    musicToggle.textContent = music.paused ? "♫" : "❚❚";
+    musicToggle.setAttribute("aria-label", music.paused ? "Reproducir música" : "Pausar música");
+  };
+  const playMusic = () => music.play().catch(paintMusic);
+  music.addEventListener("play", paintMusic);
+  music.addEventListener("pause", paintMusic);
+  musicToggle.addEventListener("click", () => { if (music.paused) playMusic(); else music.pause(); });
+
   // ---------- Sobre ----------
   const button = $("openInvite");
   button.addEventListener("click", () => {
     if (button.classList.contains("open")) return;
     button.classList.add("open");
+    playMusic();
+    musicToggle.classList.remove("hidden");
+    paintMusic();
     setTimeout(lanzarPetalos, 600);
     button.setAttribute("aria-expanded", "true");
     $("tapHint").textContent = "Abriendo la invitación…";

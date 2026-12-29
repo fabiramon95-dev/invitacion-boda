@@ -243,3 +243,6 @@ body.modal-open { overflow: hidden; }
 @keyframes modalAppear { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @media (max-width: 420px) { .rsvp-modal-card { padding: 38px 22px 25px; } .rsvp-modal-card h2 { font-size: 30px; } }
 @media (prefers-reduced-motion: reduce) { .rsvp-modal-backdrop, .rsvp-modal-card { animation: none; } }
+
+/* Botón de música */
+.music-toggle { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold); background: #fffaf1; color: var(--gold-dark); font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px #80644240; }
