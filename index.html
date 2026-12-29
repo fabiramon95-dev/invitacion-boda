@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7efe4">
+  <meta name="description" content="Luz y Fabian se casan el sábado 27 de noviembre de 2027 en Nueva Italia. Abrí la invitación para ver los detalles.">
+  <title>Luz &amp; Fabian | Nuestra boda</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PY">
+  <meta property="og:title" content="Luz &amp; Fabian | Nuestra boda">
+  <meta property="og:description" content="Sábado 27 de noviembre de 2027 · Nueva Italia, Paraguay. Abrí la invitación.">
+  <!-- Reemplazá TU-SITIO por el nombre real de tu página en Netlify -->
+  <meta property="og:image" content="https://luz-fabian-boda.netlify.app/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7efe4'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23ad8b5b' font-family='Georgia,serif'%3EL%26F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<main>
+  <section class="cover" id="cover">
+    <div class="cover-frame" aria-hidden="true"></div>
+    <div class="cover-ornament ornament-top" aria-hidden="true">✧</div>
+    <p class="cover-caption">TE INVITAMOS A NUESTRA BODA</p>
+    <div class="envelope-wrap">
+      <button class="envelope" id="openInvite" aria-label="Abrir invitación" aria-expanded="false">
+        <span class="envelope-back"></span>
+        <span class="letter">
+          <small>CELEBRAMOS NUESTRO AMOR</small>
+          <strong class="letter-monogram">L &amp; F</strong>
+          <em>27 · NOVIEMBRE · 2027</em>
+          <span class="letter-flourish">❧</span>
+        </span>
+        <span class="envelope-front"></span>
+        <span class="flap"></span>
+        <span class="ribbon ribbon-vertical"></span>
+        <span class="ribbon ribbon-horizontal"></span>
+        <span class="bow bow-left"></span><span class="bow bow-right"></span>
+        <span class="bow-knot"></span>
+      </button>
+    </div>
+    <p class="tap-hint" id="tapHint" aria-live="polite">Tocá el sobre para descubrir la invitación</p>
+    <p class="cover-date">SÁBADO, 27 DE NOVIEMBRE DE 2027<br><span>NUEVA ITALIA, PARAGUAY</span></p>
+    <div class="cover-ornament ornament-bottom" aria-hidden="true">✧</div>
+  </section>
+
+  <div id="invitation" class="invitation hidden">
+    <section class="section welcome">
+      <p class="eyebrow">JUNTO A NUESTRAS FAMILIAS</p>
+      <h1>¡Nos casamos!</h1>
+      <div class="couple-names">Luz <span>&amp;</span> Fabian</div>
+      <p class="welcome-copy" id="welcomeText"></p>
+      <div class="ornament">❧</div>
+      <p class="date-script" id="welcomeDate"></p><p class="place-script" id="welcomePlace"></p>
+    </section>
+
+    <section class="section countdown-section">
+      <p class="eyebrow">EL COMIENZO DE SIEMPRE</p>
+      <h2>La cuenta regresiva</h2>
+      <div class="countdown">
+        <div><strong id="days">--</strong><span>días</span></div>
+        <div><strong id="hours">--</strong><span>horas</span></div>
+        <div><strong id="minutes">--</strong><span>minutos</span></div>
+        <div><strong id="seconds">--</strong><span>segundos</span></div>
+      </div>
+      <div class="cal-actions">
+        <a class="map-button" id="gcalButton" target="_blank" rel="noopener">Agendar en Google Calendar</a>
+        <button class="map-button" id="icsButton" type="button">Descargar para Apple / Outlook</button>
+      </div>
+    </section>
+
+    <section class="section details">
+      <p class="eyebrow">NOS ENCANTARÍA VERTE ALLÍ</p>
+      <h2>El gran día</h2>
+      <p class="section-intro">Acompañanos a celebrar este momento tan importante para nosotros.</p>
+      <div class="event-grid">
+        <article class="event-card">
+          <span class="event-icon">✧</span>
+          <h3>Ceremonia</h3>
+          <p id="ceremonyDate"></p>
+          <p class="time" id="ceremonyTime"></p>
+          <p class="place" id="ceremonyPlace"></p>
+          <p class="address" id="ceremonyAddress"></p>
+          <div class="event-actions">
+            <a class="map-button" id="ceremonyMap" target="_blank" rel="noopener">Ver ubicación <span>↗</span></a>
+            <button class="map-button" id="ceremonyCopy" type="button">Copiar dirección</button>
+          </div>
+        </article>
+        <article class="event-card">
+          <span class="event-icon">✧</span>
+          <h3>Recepción</h3>
+          <p id="receptionDate"></p>
+          <p class="time" id="receptionTime"></p>
+          <p class="place" id="receptionPlace"></p>
+          <p class="address" id="receptionAddress"></p>
+          <div class="event-actions">
+            <a class="map-button" id="receptionMap" target="_blank" rel="noopener">Ver ubicación <span>↗</span></a>
+            <button class="map-button" id="receptionCopy" type="button">Copiar dirección</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section itinerary">
+      <p class="eyebrow">UN DÍA PARA RECORDAR</p>
+      <h2>Itinerario</h2>
+      <p class="section-intro" id="itineraryIntro">Así va a ser nuestro día, paso a paso.</p>
+      <div class="timeline" id="itineraryList"></div>
+    </section>
+
+    <section class="section schedule">
+      <p class="eyebrow">PEQUEÑOS DETALLES</p>
+      <h2>A tener en cuenta</h2>
+      <p class="section-intro">Queremos compartir algunas indicaciones para que disfrutes con nosotros de este día tan especial.</p>
+      <div class="consider-grid">
+        <article class="consider-card"><span>✧</span><h3>Vestimenta</h3><p id="dressCode"></p></article>
+        <article class="consider-card"><span>♡</span><h3>Regalos</h3><p id="giftText"></p></article>
+        <article class="consider-card" id="kidsCard"><span>☆</span><h3>Niños</h3><p id="kidsText"></p></article>
+        <article class="consider-card"><span>✉</span><h3>Confirmación</h3><p id="confirmText"></p></article>
+        <article class="consider-card"><span>❧</span><h3>Dudas y traslado</h3><p id="extraText"></p></article>
+      </div>
+    </section>
+
+    <section class="section rsvp">
+      <div class="rsvp-flourish">✧</div>
+      <p class="eyebrow">CONFIRMÁ TU ASISTENCIA</p>
+      <h2>¿Nos acompañás?</h2>
+      <p>Tu presencia hará que este día sea aún más inolvidable.<br>¡Esperamos celebrar con vos!</p>
+      <p class="deadline" id="rsvpDeadline"></p>
+      <div class="rsvp-choice" id="rsvpChoice">
+        <p id="guestGreeting" class="guest-greeting"></p>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite">Cargando tu invitación…</p>
+        <div class="rsvp-actions hidden" id="rsvpActions">
+          <button class="rsvp-button" id="confirmYes" type="button">Confirmar asistencia</button>
+          <button class="rsvp-button rsvp-cancel" id="confirmNo" type="button">No podré asistir</button>
+        </div>
+      </div>
+      <a class="rsvp-button hidden" id="rsvpButton" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      <div class="signature">Con cariño, <span>Luz &amp; Fabian</span></div>
+    </section>
+    <footer>LUZ &amp; FABIAN <span>·</span> 27.11.2027</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="rsvp-modal hidden" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpModalTitle" aria-describedby="rsvpModalMessage">
+    <div class="rsvp-modal-backdrop" data-close-modal></div>
+    <div class="rsvp-modal-card">
+      <button class="rsvp-modal-close" id="rsvpModalClose" type="button" aria-label="Cerrar">×</button>
+      <div class="rsvp-modal-ornament" aria-hidden="true">♡</div>
+      <p class="rsvp-modal-eyebrow">LUZ &amp; FABIAN · 27.11.2027</p>
+      <h2 id="rsvpModalTitle">¡Qué alegría!</h2>
+      <p id="rsvpModalMessage" class="rsvp-modal-message"></p>
+      <p class="rsvp-modal-signature">Con cariño, <span>Luz &amp; Fabian</span></p>
+      <button class="rsvp-modal-accept" id="rsvpModalAccept" type="button">ACEPTAR</button>
+    </div>
+  </div>
+  </div>
+</main>
+<script src="js/datos.js"></script>
+<script src="js/funciones.js"></script>
+</body>
+</html>

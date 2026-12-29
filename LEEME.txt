@@ -1,0 +1,26 @@
+INVITACIÓN DE BODA - LUZ & FABIAN
+
+La invitación pública está en Netlify:
+https://luz-fabian-boda.netlify.app/
+
+CONFIRMACIÓN PERSONALIZADA POR FAMILIA / INVITADO
+Cada familia recibe un enlace propio. La página muestra dos botones: Confirmar asistencia y No podré asistir. Al responder, guarda CONFIRMADO o CANCELADO, muestra un popup de agradecimiento según la opción elegida y no permite volver a cambiar la respuesta. Si vuelven a abrir el enlace, verán el estado correspondiente; el popup aparece solamente después de enviar una respuesta nueva.
+
+CONFIGURAR GOOGLE SHEETS Y APPS SCRIPT (una sola vez)
+1. Abrí la hoja de cálculo que vas a usar para las confirmaciones.
+2. Entrá en Extensiones > Apps Script. Reemplazá el código anterior por el contenido completo de Codigo-Google.gs y guardá.
+3. Ejecutá manualmente la función prepararHojas desde Apps Script y autorizá los permisos. Se crearán las pestañas Respuestas e Invitados.
+4. En la pestaña Invitados, escribí en la columna A, desde A2, el nombre de cada familia o invitado. Una fila por enlace que quieras generar.
+5. En Apps Script, ejecutá generarEnlaces. Se completarán automáticamente el token privado, el estado PENDIENTE y el enlace personalizado en las columnas B a E.
+6. Volvé a Implementar > Administrar implementaciones > Editar (lápiz) > Nueva versión > Implementar. La URL /exec debe ser la misma que ya está configurada en js/datos.js.
+7. Enviá a cada familia el enlace que figura en la columna E de la pestaña Invitados. No envíes el enlace general sin el parámetro ?id=...
+
+PUBLICAR LA NUEVA INVITACIÓN
+1. Subí la carpeta completa de este proyecto a Netlify (o actualizá el deploy existente).
+2. La dirección base configurada es https://luz-fabian-boda.netlify.app/ . Si tu dirección de Netlify cambia, actualizá URL_INVITACION en Codigo-Google.gs y volvé a implementar Apps Script.
+
+IMPORTANTE
+- No borres ni edites los tokens de la columna B después de enviar los enlaces.
+- Una vez que un invitado responde, el estado queda cerrado y se conserva en la hoja.
+- Si querés habilitar una corrección manual, podés cambiar el estado de esa fila en la columna C a PENDIENTE. Hacelo con cuidado.
+- Para agregar invitados después, agregá sus nombres al final de la columna A y volvé a ejecutar generarEnlaces. Los tokens existentes se conservan.
